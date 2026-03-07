@@ -1,0 +1,99 @@
+/* Checkout Page Styles */
+/* Most styling is done with TailwindCSS classes in HTML */
+
+/* Form input styling */
+input, select {
+  transition: all 0.2s ease;
+}
+
+input:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Error state styling */
+.border-red-500 {
+  border-color: #ef4444 !important;
+}
+
+/* Button animations */
+button {
+  transition: all 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Progress indicator styling */
+.progress-step {
+  transition: all 0.3s ease;
+}
+
+/* Order summary sticky positioning */
+@media (min-width: 1024px) {
+  .order-summary {
+    position: sticky;
+    top: 2rem;
+  }
+}
+
+/* Form validation animations */
+.form-control {
+  transition: border-color 0.2s ease;
+}
+
+/* Loading state */
+.processing {
+  position: relative;
+  pointer-events: none;
+}
+
+.processing::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Cart items scroll area */
+.cart-items-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+.cart-items-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cart-items-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+.cart-items-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.cart-items-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

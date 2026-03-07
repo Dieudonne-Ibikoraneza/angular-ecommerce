@@ -1,0 +1,25 @@
+/* Product Detail Page Styles */
+/* Most styling is done with TailwindCSS classes in HTML */
+
+/* Custom styles for product image */
+img {
+  transition: transform 0.3s ease;
+}
+
+img:hover {
+  transform: scale(1.02);
+}
+
+/* Button hover effects */
+button {
+  transition: all 0.3s ease;
+}
+
+/* Feature list styling */
+ul li {
+  transition: transform 0.2s ease;
+}
+
+ul li:hover {
+  transform: translateX(5px);
+}

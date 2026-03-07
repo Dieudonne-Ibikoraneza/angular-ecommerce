@@ -1,0 +1,7 @@
+/* This file is for custom styles for our home page */
+/* For now, we're using TailwindCSS classes directly in the HTML */
+
+/* You can add custom styles here later if needed */
+.container {
+  /* Tailwind's container class already handles this */
+}

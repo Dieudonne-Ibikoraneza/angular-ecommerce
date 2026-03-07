@@ -1,0 +1,12 @@
+/* Header component styles */
+/* Most styling is done with TailwindCSS classes in HTML */
+
+/* Custom styles for smooth transitions */
+header {
+  transition: all 0.3s ease;
+}
+
+/* Active link styling enhancement */
+a[routerLinkActive="text-blue-600"] {
+  font-weight: 600;
+}

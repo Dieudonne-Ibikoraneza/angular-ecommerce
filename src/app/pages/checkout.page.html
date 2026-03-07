@@ -1,0 +1,346 @@
+<!-- Checkout Page -->
+<div class="container mx-auto p-6 max-w-6xl">
+  <!-- Page Header -->
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900 mb-2">Checkout 💳</h1>
+    <p class="text-gray-600">Complete your order details</p>
+  </div>
+
+  <!-- Checkout Progress -->
+  <div class="mb-8">
+    <div class="flex items-center justify-center space-x-4">
+      <div class="flex items-center">
+        <div
+          class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center text-sm"
+        >
+          ✓
+        </div>
+        <span class="ml-2 text-sm text-gray-600">Cart</span>
+      </div>
+      <div class="w-16 h-1 bg-green-600"></div>
+      <div class="flex items-center">
+        <div
+          class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm"
+        >
+          2
+        </div>
+        <span class="ml-2 text-sm font-medium text-blue-600">Checkout</span>
+      </div>
+      <div class="w-16 h-1 bg-gray-300"></div>
+      <div class="flex items-center">
+        <div
+          class="w-8 h-8 bg-gray-300 text-white rounded-full flex items-center justify-center text-sm"
+        >
+          3
+        </div>
+        <span class="ml-2 text-sm text-gray-400">Complete</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Form -->
+  <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Main Form (2/3 width) -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- Customer Information -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <h2 class="text-xl font-semibold mb-4">Customer Information</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">First Name *</label>
+              <input
+                type="text"
+                formControlName="firstName"
+                class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                [class.border-red-500]="f['firstName'].invalid && f['firstName'].touched"
+              />
+              <div
+                *ngIf="f['firstName'].invalid && f['firstName'].touched"
+                class="text-red-500 text-sm mt-1"
+              >
+                First name is required (min 2 characters)
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Last Name *</label>
+              <input
+                type="text"
+                formControlName="lastName"
+                class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                [class.border-red-500]="f['lastName'].invalid && f['lastName'].touched"
+              />
+              <div
+                *ngIf="f['lastName'].invalid && f['lastName'].touched"
+                class="text-red-500 text-sm mt-1"
+              >
+                Last name is required (min 2 characters)
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+              <input
+                type="email"
+                formControlName="email"
+                class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                [class.border-red-500]="f['email'].invalid && f['email'].touched"
+              />
+              <div
+                *ngIf="f['email'].invalid && f['email'].touched"
+                class="text-red-500 text-sm mt-1"
+              >
+                Valid email is required
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Phone *</label>
+              <input
+                type="tel"
+                formControlName="phone"
+                placeholder="1234567890"
+                class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                [class.border-red-500]="f['phone'].invalid && f['phone'].touched"
+              />
+              <div
+                *ngIf="f['phone'].invalid && f['phone'].touched"
+                class="text-red-500 text-sm mt-1"
+              >
+                Valid phone number is required
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shipping Address -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <h2 class="text-xl font-semibold mb-4">Shipping Address</h2>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Street Address *</label>
+              <input
+                type="text"
+                formControlName="address"
+                class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                [class.border-red-500]="f['address'].invalid && f['address'].touched"
+              />
+              <div
+                *ngIf="f['address'].invalid && f['address'].touched"
+                class="text-red-500 text-sm mt-1"
+              >
+                Address is required
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">City *</label>
+                <input
+                  type="text"
+                  formControlName="city"
+                  class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  [class.border-red-500]="f['city'].invalid && f['city'].touched"
+                />
+                <div
+                  *ngIf="f['city'].invalid && f['city'].touched"
+                  class="text-red-500 text-sm mt-1"
+                >
+                  City is required
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">State *</label>
+                <input
+                  type="text"
+                  formControlName="state"
+                  class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  [class.border-red-500]="f['state'].invalid && f['state'].touched"
+                />
+                <div
+                  *ngIf="f['state'].invalid && f['state'].touched"
+                  class="text-red-500 text-sm mt-1"
+                >
+                  State is required
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">ZIP Code *</label>
+                <input
+                  type="text"
+                  formControlName="zipCode"
+                  placeholder="12345"
+                  class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  [class.border-red-500]="f['zipCode'].invalid && f['zipCode'].touched"
+                />
+                <div
+                  *ngIf="f['zipCode'].invalid && f['zipCode'].touched"
+                  class="text-red-500 text-sm mt-1"
+                >
+                  Valid ZIP code is required
+                </div>
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Country *</label>
+              <select
+                formControlName="country"
+                class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                [class.border-red-500]="f['country'].invalid && f['country'].touched"
+              >
+                <option value="United States">United States</option>
+                <option value="Canada">Canada</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Australia">Australia</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Information -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <h2 class="text-xl font-semibold mb-4">Payment Information</h2>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Card Number *</label>
+              <input
+                type="text"
+                formControlName="cardNumber"
+                placeholder="1234 5678 9012 3456"
+                (input)="formatCardNumber($event)"
+                maxlength="19"
+                class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                [class.border-red-500]="f['cardNumber'].invalid && f['cardNumber'].touched"
+              />
+              <div
+                *ngIf="f['cardNumber'].invalid && f['cardNumber'].touched"
+                class="text-red-500 text-sm mt-1"
+              >
+                Valid 16-digit card number is required (spaces allowed)
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Name on Card *</label>
+              <input
+                type="text"
+                formControlName="cardName"
+                class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                [class.border-red-500]="f['cardName'].invalid && f['cardName'].touched"
+              />
+              <div
+                *ngIf="f['cardName'].invalid && f['cardName'].touched"
+                class="text-red-500 text-sm mt-1"
+              >
+                Name on card is required
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Expiry Date *</label>
+                <input
+                  type="text"
+                  formControlName="expiryDate"
+                  placeholder="MM/YY"
+                  (input)="formatExpiryDate($event)"
+                  maxlength="5"
+                  class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  [class.border-red-500]="f['expiryDate'].invalid && f['expiryDate'].touched"
+                />
+                <div
+                  *ngIf="f['expiryDate'].invalid && f['expiryDate'].touched"
+                  class="text-red-500 text-sm mt-1"
+                >
+                  Valid expiry date (MM/YY) is required
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">CVV *</label>
+                <input
+                  type="text"
+                  formControlName="cvv"
+                  placeholder="123"
+                  maxlength="4"
+                  class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  [class.border-red-500]="f['cvv'].invalid && f['cvv'].touched"
+                />
+                <div *ngIf="f['cvv'].invalid && f['cvv'].touched" class="text-red-500 text-sm mt-1">
+                  Valid CVV is required
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary (1/3 width) -->
+      <div class="lg:col-span-1">
+        <div class="bg-white rounded-lg shadow-lg p-6 sticky top-6">
+          <h2 class="text-xl font-semibold mb-4">Order Summary</h2>
+
+          <!-- Cart Items Preview -->
+          <div class="mb-4 max-h-48 overflow-y-auto">
+            <div
+              *ngFor="let item of cartItems"
+              class="flex justify-between items-center py-2 border-b"
+            >
+              <div class="flex-1">
+                <p class="text-sm font-medium">{{ item.name }}</p>
+                <p class="text-xs text-gray-500">Qty: {{ item.quantity }}</p>
+              </div>
+              <span class="text-sm font-medium"
+                >${{ (item.price * item.quantity).toFixed(2) }}</span
+              >
+            </div>
+          </div>
+
+          <!-- Price Breakdown -->
+          <div class="space-y-2 mb-4">
+            <div class="flex justify-between">
+              <span class="text-gray-600">Subtotal</span>
+              <span>${{ subtotal.toFixed(2) }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Tax</span>
+              <span>${{ tax.toFixed(2) }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Shipping</span>
+              <span class="text-green-600">{{
+                shipping === 0 ? 'FREE' : '$' + shipping.toFixed(2)
+              }}</span>
+            </div>
+          </div>
+
+          <!-- Total -->
+          <div class="border-t pt-4 mb-6">
+            <div class="flex justify-between text-xl font-bold">
+              <span>Total</span>
+              <span class="text-green-600">${{ total.toFixed(2) }}</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="space-y-3">
+            <button
+              type="submit"
+              [disabled]="checkoutForm.invalid || isProcessing"
+              class="w-full bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed font-semibold"
+            >
+              <span *ngIf="!isProcessing">💳 Place Order</span>
+              <span *ngIf="isProcessing">⏳ Processing...</span>
+            </button>
+            <button
+              type="button"
+              (click)="backToCart()"
+              class="w-full bg-gray-200 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-300 transition-colors"
+            >
+              Back to Cart
+            </button>
+          </div>
+
+          <!-- Security Note -->
+          <div class="mt-4 text-xs text-gray-500 text-center">
+            🔒 Your payment information is secure and encrypted
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

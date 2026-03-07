@@ -1,0 +1,48 @@
+<!-- This is our home page where we'll display all products -->
+<div class="container mx-auto p-6">
+  <!-- Page Title -->
+  <h1 class="text-4xl font-bold text-center mb-8">Welcome to Our Store! 🛍️</h1>
+
+  <!-- Products Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- *ngFor is like a "for loop" in HTML - it repeats this div for each product -->
+    <div
+      *ngFor="let product of products"
+      class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow"
+    >
+      <!-- Product Image (now clickable!) -->
+      <div class="cursor-pointer" (click)="viewProduct(product.id)">
+        <img
+          [src]="product.image"
+          [alt]="product.name"
+          class="w-full h-48 object-cover rounded mb-4 hover:opacity-90 transition-opacity"
+        />
+      </div>
+
+      <!-- Product Info -->
+      <h2 class="text-xl font-semibold mb-2">{{ product.name }}</h2>
+      <p class="text-gray-600 mb-4">{{ product.description }}</p>
+
+      <!-- Price and Buttons -->
+      <div class="flex justify-between items-center">
+        <span class="text-2xl font-bold text-green-600">${{ product.price }}</span>
+        <div class="space-x-2">
+          <!-- View Details Button -->
+          <button
+            (click)="viewProduct(product.id)"
+            class="bg-gray-500 text-white px-3 py-2 rounded hover:bg-gray-600 text-sm"
+          >
+            View Details
+          </button>
+          <!-- Add to Cart Button -->
+          <button
+            (click)="addToCart(product)"
+            class="bg-blue-500 text-white px-3 py-2 rounded hover:bg-blue-600 text-sm"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
